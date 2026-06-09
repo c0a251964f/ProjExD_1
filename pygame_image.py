@@ -20,6 +20,8 @@ def main():
     fly_rct.center = 300, 200
     tmr = 0
     while True:
+        move_x = -1
+        move_y = 0
         x = tmr % 3200
         for event in pg.event.get():
             if event.type == pg.QUIT: return
@@ -28,18 +30,18 @@ def main():
         screen.blit(flipped, [-x+1600, 0])
         screen.blit(original2, [-x+3200, 0])
 
-        screen.blit(fly_img, fly_rct)
-        fly_rct.move_ip((-1, 0))
-
         key_lst = pg.key.get_pressed()
         if key_lst[pg.K_UP]:
-            fly_rct.move_ip((0, -1))
+            move_y -= 1
         if key_lst[pg.K_DOWN]:
-            fly_rct.move_ip((0, 1))
+            move_y += 1
         if key_lst[pg.K_LEFT]:
-            fly_rct.move_ip((-1, 0))
+            move_x -= 1
         if key_lst[pg.K_RIGHT]:
-            fly_rct.move_ip((2, 0))
+            move_x += 2
+        
+        fly_rct.move_ip((move_x, move_y))
+        screen.blit(fly_img, fly_rct)
         pg.display.update()
         tmr += 1
         clock.tick(200)
