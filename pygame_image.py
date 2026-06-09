@@ -12,16 +12,20 @@ def main():
     bg_img = pg.image.load("fig/pg_bg.jpg")
     fly_img = pg.image.load("fig/3.png")
     fly_img = pg.transform.flip(fly_img, True, False)
+    x = 0
     tmr = 0
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: return
 
-        screen.blit(bg_img, [0, 0])
+        screen.blit(bg_img, [x, 0])
         screen.blit(fly_img, [300, 200])
         pg.display.update()
-        tmr += 1        
-        clock.tick(10)
+        x -= 10
+        tmr += 1      
+        if x == 1600:
+            x = 0
+        clock.tick(200)
 
 
 if __name__ == "__main__":
