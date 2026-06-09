@@ -29,6 +29,7 @@ def main():
         screen.blit(original2, [-x+3200, 0])
 
         screen.blit(fly_img, fly_rct)
+        fly_rct.move_ip((-1, 0))
 
         key_lst = pg.key.get_pressed()
         if key_lst[pg.K_UP]:
@@ -38,7 +39,7 @@ def main():
         if key_lst[pg.K_LEFT]:
             fly_rct.move_ip((-1, 0))
         if key_lst[pg.K_RIGHT]:
-            fly_rct.move_ip((1, 0))
+            fly_rct.move_ip((2, 0))
         pg.display.update()
         tmr += 1
         clock.tick(200)
