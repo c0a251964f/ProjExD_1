@@ -16,6 +16,8 @@ def main():
     flipped = pg.transform.flip(flipped, True, False)
     fly_img = pg.image.load("fig/3.png")
     fly_img = pg.transform.flip(fly_img, True, False)
+    fly_rct = fly_img.get_rect()
+    fly_rct.center = 300, 200
     tmr = 0
     while True:
         x = tmr % 3200
@@ -26,7 +28,17 @@ def main():
         screen.blit(flipped, [-x+1600, 0])
         screen.blit(original2, [-x+3200, 0])
 
-        screen.blit(fly_img, [300, 200])
+        screen.blit(fly_img, fly_rct)
+
+        key_lst = pg.key.get_pressed()
+        if key_lst[pg.K_UP]:
+            fly_rct.move_ip((0, -1))
+        if key_lst[pg.K_DOWN]:
+            fly_rct.move_ip((0, 1))
+        if key_lst[pg.K_LEFT]:
+            fly_rct.move_ip((-1, 0))
+        if key_lst[pg.K_RIGHT]:
+            fly_rct.move_ip((1, 0))
         pg.display.update()
         tmr += 1
         clock.tick(200)
