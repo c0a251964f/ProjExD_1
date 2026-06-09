@@ -10,21 +10,24 @@ def main():
     screen = pg.display.set_mode((800, 600))
     clock  = pg.time.Clock()
     bg_img = pg.image.load("fig/pg_bg.jpg")
+    original1 = bg_img
+    flipped = bg_img
+    original2 = bg_img
+    flipped = pg.transform.flip(flipped, True, False)
     fly_img = pg.image.load("fig/3.png")
     fly_img = pg.transform.flip(fly_img, True, False)
-    x = 0
     tmr = 0
     while True:
+        x = tmr % 3200
         for event in pg.event.get():
             if event.type == pg.QUIT: return
-
         
-        screen.blit(bg_img, [x, 0])
-        if x <= -810:
-            screen.blit(bg_img, [x+1600, 0])
+        screen.blit(original1, [-x, 0])
+        screen.blit(flipped, [-x+1600, 0])
+        screen.blit(original2, [-x+3200, 0])
+
         screen.blit(fly_img, [300, 200])
         pg.display.update()
-        x -= 10
         tmr += 1
         clock.tick(200)
 
