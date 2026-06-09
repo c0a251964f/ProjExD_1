@@ -18,13 +18,14 @@ def main():
         for event in pg.event.get():
             if event.type == pg.QUIT: return
 
+        
         screen.blit(bg_img, [x, 0])
+        if x <= -810:
+            screen.blit(bg_img, [x+1600, 0])
         screen.blit(fly_img, [300, 200])
         pg.display.update()
         x -= 10
-        tmr += 1      
-        if x == 1600:
-            x = 0
+        tmr += 1
         clock.tick(200)
 
 
